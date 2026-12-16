@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Así han sido los tres años de investigación sobre Julio Iglesias</title>
+<meta name="description" content="El proceso periodístico de elDiario.es en colaboración con Univision Noticias, contado por María Ramírez.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eduardosuarez1979.github.io/julio-iglesias-investigacion/">
+<meta property="og:title" content="Así han sido los tres años de investigación sobre Julio Iglesias">
+<meta property="og:description" content="El proceso periodístico de elDiario.es en colaboración con Univision Noticias, contado por María Ramírez.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://eduardosuarez1979.github.io/julio-iglesias-investigacion/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Así han sido los tres años de investigación sobre Julio Iglesias">
+<meta name="twitter:description" content="El proceso periodístico de elDiario.es en colaboración con Univision Noticias, contado por María Ramírez.">
+<meta name="twitter:image" content="https://eduardosuarez1979.github.io/julio-iglesias-investigacion/og-es.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
@@ -388,7 +401,7 @@ async function hedcut(canvas){
 const R=document.documentElement,$$=s=>[...document.querySelectorAll(s)];
 const q=new URLSearchParams(location.search);
 const TITLES={es:'Así han sido los tres años de investigación sobre Julio Iglesias',en:'How our Julio Iglesias investigation unfolded'};
-function setLang(l){R.dataset.lang=R.lang=l;document.title=TITLES[l];try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
+function setLang(l){R.dataset.lang=R.lang=l;document.title=TITLES[l];try{const u=new URL(location.href);if(location.hostname.endsWith('.github.io')){u.pathname=u.pathname.replace(/(en(\.html)?|index\.html)$/,'')+(l=='en'?'en':'');u.searchParams.delete('lang')}else u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}
 let cur=-2,anchors=[];
 function stopMedia(){$$('.ep.on').forEach(li=>{const a=li.querySelector('audio');if(a){a.pause();a.remove()}li.classList.remove('on')})}
 function press(){ $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang?b.dataset.lang==R.dataset.lang:b.dataset.font==R.dataset.font)) }
@@ -438,7 +451,7 @@ document.addEventListener('click',e=>{
  else if(b.classList.contains('fab'))R.classList.toggle('open');
  else if(b.dataset.target){R.classList.remove('open');const t=document.getElementById(b.dataset.target);scrollTo({top:t.getBoundingClientRect().top+scrollY-innerHeight*.28,behavior:'smooth'})}
 });
-if(q.get('lang')=='en'){R.dataset.lang=R.lang='en';document.title=TITLES.en}
+if(q.get('lang')=='en'||(q.get('lang')!='es'&&/\/en(\.html)?$/.test(location.pathname))){R.dataset.lang=R.lang='en';document.title=TITLES.en}
 press();
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 </script>
